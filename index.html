@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#245edb">
+<meta name="description" content="Windows XP nostalgia simulator built with HTML CSS JavaScript">
+
+<title>Windows XP Professional</title>
+
+<link rel="icon" type="image/png" href="assets/xp_logo.png">
+
+<!-- PRELOAD IMPORTANT ASSETS -->
+<link rel="preload" as="image" href="assets/bliss.jpg">
+<link rel="preload" as="image" href="assets/windows.jpg">
+<link rel="preload" as="image" href="assets/start.png">
+<link rel="preload" as="image" href="assets/user.png">
+<link rel="preload" as="image" href="assets/xp_logo.png">
+<link rel="preload" as="audio" href="assets/startup.mp3">
+<link rel="preload" as="audio" href="assets/click.mp3">
+<link rel="preload" as="audio" href="assets/open.mp3">
+<link rel="preload" as="audio" href="assets/close.mp3">
+<link rel="preload" as="audio" href="assets/shutdown.mp3">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="bootScreen" aria-label="Boot Screen">
+    <div class="boot-wrap">
+
+        <img
+            src="assets/xp_logo.png"
+            alt="Windows XP Logo"
+            class="boot-logo"
+            draggable="false"
+        >
+
+        <h1>Microsoft Windows XP</h1>
+
+        <div class="boot-bar" aria-hidden="true">
+            <div id="bootFill"></div>
+        </div>
+
+        <p>Professional Edition</p>
+
+    </div>
+</div>
+
+<!-- SHUTDOWN SCREEN -->
+<div id="shutdownScreen" class="hidden" aria-label="Shutdown Screen">
+
+    <div class="shutdown-box">
+
+        <img
+            src="assets/xp_logo.png"
+            alt="Windows XP Logo"
+            draggable="false"
+        >
+
+        <h2>Windows is shutting down...</h2>
+
+    </div>
+
+</div>
+
+<!-- DESKTOP -->
+<main id="desktop" class="hidden" aria-label="Desktop">
+
+    <!-- DESKTOP ICONS -->
+    <section class="desktop-icons" aria-label="Desktop Icons">
+
+        <div class="icon" data-app="computer" tabindex="0" role="button" onclick="openWindow('computer')">
+            <img
+                src="assets/mycomputer.png"
+                alt="My Computer"
+                draggable="false"
+            >
+            <span>My Computer</span>
+        </div>
+
+        <div class="icon" data-app="bin" tabindex="0" role="button" onclick="openWindow('bin')">
+            <img
+                src="assets/recyclebin.png"
+                alt="Recycle Bin"
+                draggable="false"
+            >
+            <span>Recycle Bin</span>
+        </div>
+
+        <div class="icon" data-app="documents" tabindex="0" role="button" onclick="openWindow('documents')">
+            <img
+                src="assets/folder.png"
+                alt="My Documents"
+                draggable="false"
+            >
+            <span>My Documents</span>
+        </div>
+
+        <div class="icon" data-app="browser" tabindex="0" role="button" onclick="openWindow('browser')">
+            <img
+                src="assets/ie.png"
+                alt="Internet Explorer"
+                draggable="false"
+            >
+            <span>Internet Explorer</span>
+        </div>
+
+        <div class="icon" data-app="games" tabindex="0" role="button" onclick="openWindow('games')">
+            <img
+                src="assets/games.png"
+                alt="Games"
+                draggable="false"
+            >
+            <span>Games</span>
+        </div>
+
+    </section>
+
+    <!-- RIGHT CLICK MENU -->
+    <nav
+        id="contextMenu"
+        class="context-menu hidden"
+        aria-label="Desktop Context Menu"
+    >
+        <div onclick="changeWallpaper()">Change Wallpaper</div>
+        <div onclick="location.reload()">Refresh</div>
+        <div onclick="shutdownPC()">Turn Off Computer</div>
+    </nav>
+
+    <!-- START MENU -->
+    <section id="startMenu" class="hidden" aria-label="Start Menu">
+
+        <div class="start-top">
+
+            <img
+                src="assets/user.png"
+                alt="Administrator"
+                draggable="false"
+            >
+
+            <span>Administrator</span>
+
+        </div>
+
+        <div class="start-grid">
+
+            <div onclick="openWindow('documents')">
+                <img src="assets/folder.png" alt="Documents" draggable="false">
+                <span>My Documents</span>
+            </div>
+
+            <div onclick="openWindow('computer')">
+                <img src="assets/mycomputer.png" alt="Computer" draggable="false">
+                <span>My Computer</span>
+            </div>
+
+            <div onclick="openWindow('browser')">
+                <img src="assets/ie.png" alt="Internet" draggable="false">
+                <span>Internet Explorer</span>
+            </div>
+
+            <div onclick="openWindow('paint')">
+                <img src="assets/paint.png" alt="Paint" draggable="false">
+                <span>Paint</span>
+            </div>
+
+            <div onclick="openWindow('notepad')">
+                <img src="assets/notepad.png" alt="Notepad" draggable="false">
+                <span>Notepad</span>
+            </div>
+
+            <div onclick="openWindow('calc')">
+                <img src="assets/calculator.png" alt="Calculator" draggable="false">
+                <span>Calculator</span>
+            </div>
+
+            <div onclick="openWindow('control')">
+                <img src="assets/controlpanel.png" alt="Control Panel" draggable="false">
+                <span>Control Panel</span>
+            </div>
+
+            <div onclick="shutdownPC()">
+                <img src="assets/shutdown.png" alt="Shutdown" draggable="false">
+                <span>Turn Off Computer</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WINDOWS AREA -->
+    <section id="windows" aria-label="Open Windows"></section>
+
+    <!-- TASKBAR -->
+    <footer id="taskbar" aria-label="Taskbar">
+
+        <button
+            id="startBtn"
+            aria-label="Open Start Menu"
+            title="Start"
+            type="button"
+        >
+            <img
+                src="assets/start.png"
+                alt="Start Button"
+                draggable="false"
+            >
+        </button>
+
+        <div id="taskButtons" aria-label="Running Applications"></div>
+
+        <div id="tray" aria-label="System Tray">
+
+            <img
+                src="assets/speaker.png"
+                alt="Volume"
+                draggable="false"
+            >
+
+            <img
+                src="assets/network.png"
+                alt="Network"
+                draggable="false"
+            >
+
+            <img
+                src="assets/shield.png"
+                alt="Security"
+                draggable="false"
+            >
+
+            <span id="clock" aria-label="Clock"></span>
+
+        </div>
+
+    </footer>
+
+</main>
+
+<!-- AUDIO -->
+<audio id="startupSound" preload="auto" src="assets/startup.mp3"></audio>
+<audio id="clickSound" preload="auto" src="assets/click.mp3"></audio>
+<audio id="openSound" preload="auto" src="assets/open.mp3"></audio>
+<audio id="closeSound" preload="auto" src="assets/close.mp3"></audio>
+<audio id="shutdownSound" preload="auto" src="assets/shutdown.mp3"></audio>
+
+<noscript>
+    JavaScript is required to run this Windows XP simulator.
+</noscript>
+
+<script src="script.js"></script>
+
+</body>
+</html>
